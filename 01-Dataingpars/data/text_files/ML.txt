@@ -1,0 +1,5 @@
+Machine Learning introduction
+
+
+Machine Learning (ML) is a branch of Artificial Intelligence that enables computers to **learn patterns from data and make predictions or decisions without being explicitly programmed for every task**. Instead of following fixed rules, an ML model learns from historical data and improves its performance through experience. Machine Learning is mainly divided into **Supervised Learning, Unsupervised Learning, and Reinforcement Learning**. It is widely used in applications such as recommendation systems, fraud detection, image recognition, spam filtering, healthcare, and financial forecasting. Common ML algorithms include **Linear Regression, Logistic Regression, Decision Trees, Random Forest, XGBoost, Support Vector Machines, and K-Nearest Neighbors**.
+

@@ -1,0 +1,15 @@
+langchain
+langchain-groq
+faiss-cpu
+tiktoken
+langchain-community
+chromadb
+sentence-transformers
+python-dotenv
+pypdf
+ipykernel
+pandas
+pdfminer
+python-docx
+docx2txt
+unstructured[docx]

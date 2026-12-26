@@ -1,0 +1,1292 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>AI Engineer Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: rgba(12, 20, 42, .72);
+      --panel-2: rgba(15, 29, 58, .88);
+      --line: rgba(139, 181, 255, .22);
+      --text: #f4f8ff;
+      --muted: #96a9c6;
+      --cyan: #48e9ff;
+      --blue: #6b7cff;
+      --purple: #d06cff;
+      --green: #4dffc1;
+      --orange: #ffc857;
+      --shadow: 0 30px 90px rgba(0, 0, 0, .45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(72, 233, 255, .16), transparent 25rem),
+        radial-gradient(circle at 90% 20%, rgba(208, 108, 255, .14), transparent 28rem),
+        linear-gradient(135deg, #03050e, #08132a 48%, #050816);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      opacity: .22;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(72, 233, 255, .035) 45%,
+        transparent 50%
+      );
+      animation: scan 8s linear infinite;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 30;
+      top: 0;
+      border-bottom: 1px solid rgba(139, 181, 255, .14);
+      background: rgba(3, 7, 18, .72);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .brand-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #001019;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 30px rgba(72, 233, 255, .45);
+      animation: brandPulse 3s ease-in-out infinite;
+    }
+
+    .gradient {
+      color: transparent;
+      background: linear-gradient(100deg, var(--cyan), #aab6ff, var(--purple));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .nav-links a {
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .nav-button,
+    .primary-button {
+      border: 0;
+      cursor: pointer;
+      color: #001019;
+      font-weight: 900;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #b1faff);
+      box-shadow: 0 0 28px rgba(72, 233, 255, .25);
+      transition: .25s ease;
+    }
+
+    .nav-button {
+      padding: 11px 16px;
+      font-size: .82rem;
+    }
+
+    .primary-button {
+      padding: 14px 20px;
+    }
+
+    .nav-button:hover,
+    .primary-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 36px rgba(72, 233, 255, .5);
+    }
+
+    /* Main layout: assistant remains on the right side */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 450px;
+      align-items: center;
+      gap: 48px;
+      min-height: calc(100vh - 76px);
+      padding: 72px 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      color: var(--cyan);
+      border: 1px solid rgba(72, 233, 255, .3);
+      border-radius: 999px;
+      background: rgba(72, 233, 255, .07);
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(77, 255, 193, .11), 0 0 18px var(--green);
+      animation: dotBlink 1.6s infinite;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 25px 0;
+      font-size: clamp(3.4rem, 7vw, 7.5rem);
+      line-height: .9;
+      letter-spacing: -.09em;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .outline-button {
+      padding: 13px 19px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.035);
+      transition: .25s ease;
+    }
+
+    .outline-button:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    /* 3D animated visual */
+    .scene {
+      position: relative;
+      min-height: 470px;
+      perspective: 1100px;
+      display: grid;
+      place-items: center;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 90px;
+      bottom: 36px;
+      border-radius: 50%;
+      background: var(--cyan);
+      filter: blur(45px);
+      opacity: .16;
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    .cube {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      transform-style: preserve-3d;
+      animation: rotateCube 15s linear infinite;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(72, 233, 255, .45);
+      background: linear-gradient(135deg, rgba(72,233,255,.13), rgba(208,108,255,.12));
+      box-shadow: inset 0 0 35px rgba(72, 233, 255, .1), 0 0 25px rgba(72, 233,255,.1);
+      font-size: 3rem;
+      color: var(--cyan);
+    }
+
+    .front  { transform: translateZ(105px); }
+    .back   { transform: rotateY(180deg) translateZ(105px); }
+    .right  { transform: rotateY(90deg) translateZ(105px); }
+    .left   { transform: rotateY(-90deg) translateZ(105px); }
+    .top    { transform: rotateX(90deg) translateZ(105px); }
+    .bottom { transform: rotateX(-90deg) translateZ(105px); }
+
+    .orbit {
+      position: absolute;
+      width: 360px;
+      height: 170px;
+      border: 1px solid rgba(72, 233, 255, .35);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(20deg);
+      animation: orbitSpin 7s linear infinite;
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 22px var(--purple);
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 4;
+      right: -5px;
+      bottom: 75px;
+      width: 215px;
+      padding: 17px;
+      border-radius: 17px;
+      background: rgba(9, 18, 38, .8);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+
+    .floating-card small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .floating-card strong {
+      color: var(--green);
+      font-size: 1.4rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      padding-bottom: 85px;
+    }
+
+    .stat {
+      padding: 23px;
+      border-radius: 20px;
+      transition: .3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-7px) rotateX(5deg);
+      border-color: rgba(72, 233, 255, .45);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 2rem;
+      margin-bottom: 7px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      margin-bottom: 28px;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: -.07em;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      min-height: 280px;
+      padding: 25px;
+      border-radius: 22px;
+      transform-style: preserve-3d;
+      transition: .35s ease;
+    }
+
+    .project:hover {
+      transform: perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
+      border-color: rgba(72, 233, 255, .5);
+    }
+
+    .project-number {
+      color: var(--cyan);
+      font: .78rem monospace;
+    }
+
+    .project h3 {
+      margin: 30px 0 12px;
+      font-size: 1.35rem;
+    }
+
+    .project p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .92rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      color: #ccefff;
+      border: 1px solid rgba(72, 233, 255, .2);
+      border-radius: 8px;
+      background: rgba(72, 233, 255, .07);
+      font-size: .7rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 18px;
+    }
+
+    .about-card,
+    .skills-card {
+      padding: 30px;
+      border-radius: 22px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .skill {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: .83rem;
+    }
+
+    .skill-top span:last-child {
+      color: var(--cyan);
+    }
+
+    .bar {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: rgba(255,255,255,.09);
+    }
+
+    .bar i {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 13px var(--cyan);
+    }
+
+    /* Right-side AI assistant */
+    .assistant {
+      position: sticky;
+      top: 105px;
+      z-index: 5;
+      min-width: 0;
+      height: 650px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 26px;
+      transform-style: preserve-3d;
+      animation: assistantEnter 1s ease both;
+    }
+
+    .assistant::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(110deg, transparent 15%, rgba(72,233,255,.09), transparent 35%),
+        linear-gradient(280deg, transparent 55%, rgba(208,108,255,.08), transparent 78%);
+      animation: shimmer 7s linear infinite;
+    }
+
+    .assistant-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 19px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 10, 25, .7);
+    }
+
+    .assistant-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .assistant-avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #001019;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 25px rgba(72,233,255,.38);
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+
+    .assistant-profile small {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      font-size: .72rem;
+    }
+
+    .status {
+      color: var(--orange);
+      font-size: .68rem;
+      text-align: right;
+    }
+
+    .messages {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 16px;
+      animation: messageIn .35s ease both;
+    }
+
+    .message.user {
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 13px 14px;
+      color: #dce8fa;
+      border: 1px solid var(--line);
+      border-radius: 16px 16px 16px 4px;
+      background: rgba(255,255,255,.05);
+      font-size: .88rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .message.user .bubble {
+      color: #001019;
+      border: 0;
+      border-radius: 16px 16px 4px 16px;
+      background: linear-gradient(135deg, var(--cyan), #bafaff);
+    }
+
+    .typing {
+      position: relative;
+      z-index: 1;
+      display: none;
+      padding: 0 18px 10px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .typing.active {
+      display: block;
+    }
+
+    .chat-form {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 8px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 10, 25, .76);
+    }
+
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px;
+      color: var(--text);
+      outline: none;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.055);
+    }
+
+    .chat-form input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(72,233,255,.08);
+    }
+
+    .send {
+      width: 47px;
+      border: 0;
+      border-radius: 11px;
+      color: #001019;
+      background: var(--cyan);
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: .82rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @keyframes rotateCube {
+      from { transform: rotateX(-18deg) rotateY(0deg) rotateZ(4deg); }
+      to { transform: rotateX(342deg) rotateY(360deg) rotateZ(364deg); }
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotateX(68deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-17px); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0) rotateY(-8deg); }
+      50% { transform: translateY(-13px) rotateY(8deg); }
+    }
+
+    @keyframes assistantEnter {
+      from { opacity: 0; transform: translateX(45px) rotateY(-12deg); }
+      to { opacity: 1; transform: translateX(0) rotateY(0); }
+    }
+
+    @keyframes messageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(72,233,255,.3); }
+      50% { box-shadow: 0 0 42px rgba(208,108,255,.65); }
+    }
+
+    @keyframes brandPulse {
+      0%, 100% { transform: rotate(0) scale(1); }
+      50% { transform: rotate(5deg) scale(1.08); }
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    @keyframes glow {
+      0%, 100% { transform: scale(.9); opacity: .12; }
+      50% { transform: scale(1.15); opacity: .25; }
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    @keyframes scan {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
+    }
+
+    @media (max-width: 1050px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 25px;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 7vw, 5.8rem);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .assistant {
+        position: relative;
+        top: auto;
+        width: min(100%, 560px);
+        height: 610px;
+        margin: 20px auto 0;
+      }
+
+      .scene {
+        min-height: 390px;
+        order: -1;
+      }
+
+      .stats,
+      .projects,
+      .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 24px, 1220px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-button {
+        padding: 9px 11px;
+        font-size: .75rem;
+      }
+
+      .hero-layout {
+        padding: 55px 0;
+      }
+
+      h1 {
+        font-size: 3.65rem;
+      }
+
+      .scene {
+        min-height: 320px;
+      }
+
+      .cube {
+        width: 150px;
+        height: 150px;
+      }
+
+      .cube-face {
+        font-size: 2.2rem;
+      }
+
+      .front  { transform: translateZ(75px); }
+      .back   { transform: rotateY(180deg) translateZ(75px); }
+      .right  { transform: rotateY(90deg) translateZ(75px); }
+      .left   { transform: rotateY(-90deg) translateZ(75px); }
+      .top    { transform: rotateX(90deg) translateZ(75px); }
+      .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+      .orbit {
+        width: 280px;
+      }
+
+      .floating-card {
+        right: 0;
+        bottom: 25px;
+        width: 170px;
+        padding: 13px;
+      }
+
+      .stats,
+      .projects,
+      .about-grid,
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .section-title {
+        font-size: 2.65rem;
+      }
+
+      .about-card,
+      .skills-card {
+        padding: 23px;
+      }
+
+      .footer-content {
+        display: block;
+      }
+
+      .footer-content span {
+        display: block;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    BACKEND INTEGRATION:
+    Change API_URL below to your secure backend endpoint.
+
+    Example backend request:
+    POST /api/chat
+
+    {
+      "message": "What projects have you worked on?",
+      "history": []
+    }
+
+    Example backend response:
+    {
+      "reply": "Your answer generated using your database and LLM."
+    }
+
+    Keep database credentials and LLM API keys on your server.
+    Never expose private keys in this HTML file.
+  -->
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">AI</span>
+        <span>YOUR_NAME<span class="gradient">.ai</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#assistant">AI Assistant</a>
+      </nav>
+
+      <a href="#assistant" class="nav-button">Ask My AI</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero-layout">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <span class="live-dot"></span>
+          AI Engineer · Building the future
+        </span>
+
+        <h1>
+          Intelligence
+          <span class="gradient">in motion.</span>
+        </h1>
+
+        <p class="hero-description">
+          I build intelligent products, LLM applications, machine learning
+          platforms, and reliable AI systems that turn complex data into
+          meaningful experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="primary-button">Explore my work</a>
+          <a href="#assistant" class="outline-button">Chat with my AI ↗</a>
+        </div>
+
+        <div class="scene">
+          <div class="orbit"></div>
+
+          <div class="cube">
+            <div class="cube-face front">✦</div>
+            <div class="cube-face back">◈</div>
+            <div class="cube-face right">⌬</div>
+            <div class="cube-face left">AI</div>
+            <div class="cube-face top">∞</div>
+            <div class="cube-face bottom">⌁</div>
+          </div>
+
+          <div class="floating-card">
+            <small>System status</small>
+            <strong>● ONLINE</strong>
+            <small style="margin-top: 8px;">LLM knowledge layer active</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistant on the right side -->
+      <aside id="assistant" class="assistant glass">
+        <div class="assistant-header">
+          <div class="assistant-profile">
+            <div class="assistant-avatar">✦</div>
+            <div>
+              <strong>YOUR_NAME AI</strong>
+              <small>Online · Resume-aware</small>
+            </div>
+          </div>
+
+          <div id="apiStatus" class="status">
+            Demo mode
+          </div>
+        </div>
+
+        <div id="messages" class="messages">
+          <div class="message">
+            <div class="bubble">
+              Hello! I am YOUR_NAME's AI assistant. Ask me about experience, projects, education, certifications, or technical skills.
+            </div>
+          </div>
+        </div>
+
+        <div id="typing" class="typing">
+          AI assistant is thinking...
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Ask about my resume..."
+            autocomplete="off"
+            required
+          />
+          <button class="send" type="submit" aria-label="Send message">➤</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="container">
+      <div class="stats">
+        <div class="stat glass">
+          <strong>05+</strong>
+          <span>Years building software</span>
+        </div>
+
+        <div class="stat glass">
+          <strong>30+</strong>
+          <span>AI and data projects</span>
+        </div>
+
+        <div class="stat glass">
+          <strong>12M+</strong>
+          <span>Predictions served</span>
+        </div>
+
+        <div class="stat glass">
+          <strong>24/7</strong>
+          <span>AI-powered knowledge access</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="container">
+      <h2 class="section-title">
+        Selected <span class="gradient">work.</span>
+      </h2>
+
+      <div class="projects">
+        <article class="project glass">
+          <span class="project-number">01 / GENERATIVE AI</span>
+          <h3>Enterprise Knowledge Copilot</h3>
+          <p>
+            A retrieval-augmented AI assistant that helps teams search,
+            understand, and interact with internal knowledge.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Vector DB</span>
+          </div>
+        </article>
+
+        <article class="project glass">
+          <span class="project-number">02 / MACHINE LEARNING</span>
+          <h3>Real-Time Prediction Engine</h3>
+          <p>
+            A scalable machine learning platform for predictions, monitoring,
+            model evaluation, and automated deployment.
+          </p>
+
+          <div class="tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Docker</span>
+            <span class="tag">AWS</span>
+          </div>
+        </article>
+
+        <article class="project glass">
+          <span class="project-number">03 / COMPUTER VISION</span>
+          <h3>Visual Intelligence Platform</h3>
+          <p>
+            A computer vision system designed to detect, classify, and extract
+            actionable insights from visual data.
+          </p>
+
+          <div class="tags">
+            <span class="tag">OpenCV</span>
+            <span class="tag">Transformers</span>
+            <span class="tag">MLOps</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">
+        Human behind the <span class="gradient">models.</span>
+      </h2>
+
+      <div class="about-grid">
+        <div class="about-card glass">
+          <h3>About me</h3>
+          <br />
+
+          <p>
+            I design and build production-grade AI solutions from idea to
+            deployment. My work combines software engineering, data, research,
+            and product thinking to create systems that are useful, measurable,
+            and easy to operate.
+          </p>
+
+          <br />
+
+          <p>
+            Visitors can use the AI assistant to ask questions about my
+            resume, work history, projects, education, and technical stack.
+          </p>
+        </div>
+
+        <div id="skills" class="skills-card glass">
+          <h3>Core capabilities</h3>
+          <br />
+
+          <div class="skills">
+            <div class="skill">
+              <div class="skill-top">
+                <span>Generative AI & LLMs</span>
+                <span>96%</span>
+              </div>
+              <div class="bar"><i style="--value:96%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-top">
+                <span>Python & Backend</span>
+                <span>94%</span>
+              </div>
+              <div class="bar"><i style="--value:94%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-top">
+                <span>Machine Learning</span>
+                <span>92%</span>
+              </div>
+              <div class="bar"><i style="--value:92%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-top">
+                <span>Cloud & MLOps</span>
+                <span>88%</span>
+              </div>
+              <div class="bar"><i style="--value:88%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-top">
+                <span>Data Engineering</span>
+                <span>87%</span>
+              </div>
+              <div class="bar"><i style="--value:87%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-top">
+                <span>System Design</span>
+                <span>90%</span>
+              </div>
+              <div class="bar"><i style="--value:90%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 YOUR_NAME · AI Engineer</span>
+      <span>LLMs · Machine Learning · Intelligent Systems</span>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      Replace this URL with your backend endpoint.
+
+      Example:
+      const API_URL = "https://yourdomain.com/api/chat";
+
+      Backend request:
+      {
+        "message": "What are your projects?",
+        "history": []
+      }
+
+      Backend response:
+      {
+        "reply": "Your answer generated by your LLM using database context."
+      }
+    */
+
+    const API_URL = "/api/chat";
+
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("messageInput");
+    const messages = document.getElementById("messages");
+    const typing = document.getElementById("typing");
+    const apiStatus = document.getElementById("apiStatus");
+
+    const chatHistory = [];
+
+    function addMessage(text, sender = "bot") {
+      const message = document.createElement("div");
+      message.className = "message " + (sender === "user" ? "user" : "");
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      message.appendChild(bubble);
+      messages.appendChild(message);
+      messages.scrollTop = messages.scrollHeight;
+
+      chatHistory.push({
+        role: sender === "user" ? "user" : "assistant",
+        content: text
+      });
+    }
+
+    function demoAnswer(question) {
+      const text = question.toLowerCase();
+
+      if (
+        text.includes("skill") ||
+        text.includes("technology") ||
+        text.includes("stack") ||
+        text.includes("tech")
+      ) {
+        return "My core technical areas include Generative AI, LLM applications, RAG, Python, machine learning, PyTorch, FastAPI, cloud platforms, Docker, vector databases, MLOps, and data engineering.";
+      }
+
+      if (text.includes("project") || text.includes("work")) {
+        return "My projects include enterprise knowledge copilots, real-time machine learning prediction systems, and computer vision platforms. Connect this page to your backend to load your complete project information from your database.";
+      }
+
+      if (
+        text.includes("experience") ||
+        text.includes("background") ||
+        text.includes("resume")
+      ) {
+        return "I am an AI Engineer focused on building production-grade intelligent systems. My experience spans software engineering, machine learning, LLM applications, data, cloud infrastructure, and MLOps.";
+      }
+
+      if (
+        text.includes("hire") ||
+        text.includes("role") ||
+        text.includes("contact")
+      ) {
+        return "I am interested in opportunities involving AI engineering, LLM applications, machine learning platforms, intelligent automation, and applied research.";
+      }
+
+      return "I can answer questions about your resume, experience, projects, education, certifications, and technical stack. Connect the API_URL to your backend so the assistant can use your database and LLM.";
+    }
+
+    async function askAI(question) {
+      addMessage(question, "user");
+      typing.classList.add("active");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: question,
+            history: chatHistory
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Backend unavailable");
+        }
+
+        const data = await response.json();
+        const answer = data.reply || data.answer || data.message;
+
+        if (!answer) {
+          throw new Error("Invalid backend response");
+        }
+
+        apiStatus.textContent = "AI backend connected";
+        apiStatus.style.color = "#4dffc1";
+
+        addMessage(answer, "bot");
+      } catch (error) {
+        apiStatus.textContent = "Demo mode · API not connected";
+        apiStatus.style.color = "#ffc857";
+
+        setTimeout(() => {
+          addMessage(demoAnswer(question), "bot");
+        }, 500);
+      } finally {
+        setTimeout(() => {
+          typing.classList.remove("active");
+        }, 550);
+      }
+    }
+
+    chatForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const question = messageInput.value.trim();
+
+      if (!question) {
+        return;
+      }
+
+      messageInput.value = "";
+      askAI(question);
+    });
+  </script>
+</body>
+</html>
+```
